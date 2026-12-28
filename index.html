@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rips Atlas</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<div class="app">
+<header class="mast"><div class="identity"><span class="logo">◇</span><div>Rips Atlas<small>COMPUTATIONAL TOPOLOGY</small></div></div><span class="tag">Vietoris–Rips filtration</span></header>
+<main>
+<div class="intro"><div class="eyebrow">INTERACTIVE LAB / 01</div><h1>Shape, across scale.</h1><p>Explore how connected components and loops emerge as nearby points connect.</p></div>
+<section class="workspace">
+<div class="panel plot-panel">
+<div class="panel-head"><div><div class="eyebrow">GEOMETRY</div><h2>Point cloud</h2></div><label class="select-label">Dataset<select id="example"><option>Ring</option><option>Two rings</option><option>Cluster</option><option>Square</option><option>Custom</option></select></label></div>
+<div class="plot-wrap"><svg id="plot" viewBox="0 0 660 440" role="img" aria-label="Point cloud and Vietoris–Rips complex"></svg></div>
+<div class="legend"><span><i class="point"></i> Point</span><span><i class="edge"></i> Edge</span><span><i class="cycle"></i> Selected loop</span></div>
+<div class="slider-block"><div class="slider-title"><label for="radius">Filtration radius ε</label><output id="radius-value"></output></div><input type="range" id="radius" min="0" max="3" step="0.001" value="0.5"><div class="ends"><span>0</span><span id="max-label"></span></div></div>
+<div class="plot-actions"><label><input type="checkbox" id="faces" checked> Show filled triangles</label><button id="undo">Undo point</button><button id="clear">Clear points</button></div>
+<p class="hint">Click inside the plot to add a point. Up to 40 points are supported.</p>
+</div>
+<div class="panel persistence"><div class="eyebrow">PERSISTENT HOMOLOGY</div><h2>Barcode</h2><p class="muted">Each bar represents a feature across a range of radii.</p>
+<div class="tabs"><button id="h1" class="active">H₁ · Loops</button><button id="h0">H₀ · Components</button></div>
+<div class="barcode-head"><span>Birth → death</span><span>Radius ε</span></div>
+<div id="barcode"></div><div id="interval-detail" class="detail"></div>
+</div>
+</section>
+<section class="stats"><article><span>Points</span><strong id="npoints">0</strong><small>Vertices in cloud</small></article><article><span>β₀</span><strong id="b0">0</strong><small>Connected components</small></article><article><span>β₁</span><strong id="b1">0</strong><small>Independent loops</small></article></section>
+<section class="notes"><div class="eyebrow">METHOD</div><h2>Reading the diagram</h2><p>At radius ε, two points share an edge when their distance is at most ε. Three pairwise connected points fill a triangle. The barcode tracks homology over the field with two elements. A loop dies when it becomes a boundary of filled triangles.</p></section>
+</main><footer>Rips Atlas · Exact finite filtration in dimensions 0 and 1 · Local computation</footer>
+</div><script type="module" src="/src/app.mjs"></script></body></html>
